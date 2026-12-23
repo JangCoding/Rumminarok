@@ -1,5 +1,6 @@
 :root {
   --u: min(0.078125vw, 0.13888889vh);
+  --u: min(0.078125vw, 0.13888889dvh);
   --bg-dark: #1d1612;
   --wood-dark: #3a271b;
   --wood-mid: #5a3d29;
@@ -39,8 +40,14 @@ body,
 }
 
 .viewport-root {
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
+  padding:
+    env(safe-area-inset-top)
+    env(safe-area-inset-right)
+    env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
   display: flex;
   align-items: center;
   justify-content: center;

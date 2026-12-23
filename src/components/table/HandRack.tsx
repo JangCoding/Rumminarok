@@ -72,6 +72,7 @@ export const HandRack: React.FC<HandRackProps> = ({
           .filter(Boolean)
           .join(' ')}
         data-drop-hand={isLocked ? undefined : 'true'}
+        onClick={(e) => e.stopPropagation()}
       >
         {showEmptyClear ? (
           <div className="hand-clear-banner" aria-live="polite">
@@ -85,7 +86,11 @@ export const HandRack: React.FC<HandRackProps> = ({
               activeDrag.source.kind === 'hand_card' &&
               activeDrag.source.card.id === card.id;
             return (
-              <div key={card.id} className="hand-card-wrap">
+              <div
+                key={card.id}
+                className="hand-card-wrap"
+                onClick={(e) => e.stopPropagation()}
+              >
                 <CardView
                   card={card}
                   dragging={Boolean(dragging)}
